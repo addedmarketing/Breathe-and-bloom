@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathe & Bloom — A Calm Space for Parents</title>
+
+    <!-- PWA & Mobile Web App Meta Tags -->
+    <meta name="theme-color" content="#6D8E70">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Breathe & Bloom">
+    <meta name="description" content="A calming space for parents with guided breathing, encouragement, age-group jokes, cozy word puzzles, and a parenting wins journal.">
+
+    <!-- Inline SVG Favicon & Apple Touch Icon (Soft Sage/Lavender Bloom) -->
+    <link id="pwa-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='32' fill='%23FCFBF7'/%3E%3Ccircle cx='64' cy='64' r='48' fill='%23E2EBE2'/%3E%3Cpath d='M64 26c6 18 20 32 38 38-18 6-32 20-38 38-6-18-20-32-38-38 18-6 32-20 38-38z' fill='%236D8E70'/%3E%3Cpath d='M64 42c3.5 10.5 11.5 18.5 22 22-10.5 3.5-18.5 11.5-22 22-3.5-10.5-11.5-18.5-22-22 10.5-3.5 18.5-11.5 22-22z' fill='%23ECE7F4'/%3E%3Ccircle cx='64' cy='64' r='8' fill='%238D77B0'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FCFBF7'/%3E%3Ccircle cx='90' cy='90' r='68' fill='%23E2EBE2'/%3E%3Cpath d='M90 36c8.5 25.5 28.5 45.5 54 54-25.5 8.5-45.5 28.5-54 54-8.5-25.5-28.5-45.5-54-54 25.5-8.5 45.5-28.5 54-54z' fill='%236D8E70'/%3E%3Cpath d='M90 58c5 15 16.5 26.5 32 32-15.5 5-27 16.5-32 32-5-15.5-16.5-27-32-32 15.5-5.5 27-17 32-32z' fill='%23ECE7F4'/%3E%3Ccircle cx='90' cy='90' r='11' fill='%238D77B0'/%3E%3C/svg%3E">
+
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Inter & Fraunces for warm, calm editorial headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Configure custom soothing color palette in Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FCFBF7',
+                            100: '#F7F4EC',
+                            200: '#EDE7D9',
+                        },
+                        sage: {
+                            50: '#F2F6F2',
+                            100: '#E2EBE2',
+                            200: '#C5D8C6',
+                            400: '#8BA88E',
+                            500: '#6D8E70',
+                            600: '#557358',
+                            700: '#3F5742',
+                        },
+                        lavender: {
+                            50: '#F6F4FA',
+                            100: '#ECE7F4',
+                            200: '#D9CFE8',
+                            400: '#A996C7',
+                            500: '#8D77B0',
+                        },
+                        terracotta: {
+                            50: '#FBF4F1',
+                            100: '#F4E3DC',
+                            200: '#E7C5B8',
+                            400: '#CC8B73',
+                            500: '#B87158',
+                        },
+                        ink: {
+                            700: '#4A504C',
+                            800: '#353B37',
+                            900: '#242926',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 8px 30px -6px rgba(63, 87, 66, 0.08)',
+                        'card': '0 4px 20px -2px rgba(36, 41, 38, 0.05)',
+                        'nav': '0 -4px 24px rgba(36, 41, 38, 0.06)',
+                        'toast': '0 14px 40px -8px rgba(36, 41, 38, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth base styles */
+        body {
+            background-color: #EDE7D9;
+            color: #353B37;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Subtle organic background gradient for the desktop surround */
+        .app-backdrop {
+            background: radial-gradient(circle at 15% 20%, #E2EBE2 0%, transparent 45%),
+                        radial-gradient(circle at 85% 80%, #ECE7F4 0%, transparent 45%),
+                        #F2EEE4;
+        }
+
+        /* Hide scrollbars cleanly inside the mobile app frame */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Breathing circle smooth transition */
+        #breath-circle-outer {
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease;
+        }
+        #breath-circle-inner {
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1), background-color 1s ease;
+        }
+
+        /* Gentle fade-in for tab views */
+        .tab-panel {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Phone notification slide down */
+        .push-banner {
+            transform: translate(-50%, -140%);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+            opacity: 0;
+        }
+        .push-banner.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        /* Subtle pop for sparkle celebration */
+        @keyframes gentlePop {
+            0% { transform: scale(0.92); opacity: 0; }
+            50% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: gentlePop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Custom toggle switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #6D8E70;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #6D8E70;
+        }
+
+        /* Smooth modal overlay transition */
+        .modal-backdrop {
+            transition: opacity 0.25s ease;
+        }
+        .modal-sheet {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+    </style>
+</head>
+<body class="app-backdrop min-h-screen flex items-center justify-center sm:p-4 md:p-6">
+
+    <!-- Realistic Phone Push Notification Pop-Up Banner (fixed at top of viewport) -->
+    <div id="phone-push-banner" class="push-banner fixed top-4 left-1/2 z-50 w-[92%] max-w-[390px] bg-white/95 backdrop-blur-md border border-sage-100 rounded-3xl p-4 shadow-toast cursor-pointer" onclick="hidePushBanner()">
+        <div class="flex items-start gap-3">
+            <!-- App Icon -->
+            <div class="w-10 h-10 rounded-2xl bg-sage-500 flex items-center justify-center shrink-0 shadow-sm text-white">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.5 3.5 3.5 6.5 7 7-3.5.5-6.5 3.5-7 7-.5-3.5-3.5-6.5-7-7 3.5-.5 6.5-3.5 7-7z"/>
+                </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-0.5">
+                    <span class="text-xs font-semibold tracking-wide text-sage-700 uppercase">Breathe & Bloom</span>
+                    <span class="text-[11px] text-ink-700/70 font-medium">now</span>
+                </div>
+                <p id="push-banner-text" class="text-sm text-ink-900 leading-snug font-medium">
+                    "You are doing better than you think. Take one gentle breath."
+                </p>
+                <p class="text-[11px] text-sage-600 mt-1.5 font-medium">Tap to dismiss</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle inline toast for copy/save feedback -->
+    <div id="inline-toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 pointer-events-none opacity-0 transition-all duration-300 bg-ink-900/90 text-cream-50 text-xs font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+        Copied to clipboard
+    </div>
+
+    <!-- Subtle Offline / Online Status Indicator Pill -->
+    <div id="offline-status-pill" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-ink-900/90 backdrop-blur-md text-cream-50 text-xs font-medium px-4 py-2 rounded-full shadow-toast border border-white/10 transition-all">
+        <span class="w-2 h-2 rounded-full bg-terracotta-400 animate-pulse"></span>
+        <span>You're offline — Breathe &amp; Bloom still works</span>
+    </div>
+
+    <!-- Main Mobile-Friendly App Container -->
+    <div class="w-full sm:max-w-[430px] h-screen sm:h-[844px] sm:max-h-[92vh] bg-cream-50 sm:rounded-[2.5rem] sm:border-[6px] sm:border-white shadow-soft flex flex-col overflow-hidden relative">
+
+        <!-- App Header -->
+        <header class="px-5 pt-5 pb-3 bg-cream-50/90 backdrop-blur-sm border-b border-cream-200/70 flex items-center justify-between shrink-0 gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.5 3.5 3.5 6.5 7 7-3.5.5-6.5 3.5-7 7-.5-3.5-3.5-6.5-7-7 3.5-.5 6.5-3.5 7-7z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-serif text-lg font-semibold text-ink-900 leading-tight truncate">Breathe & Bloom</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Quick Notification Status Pill -->
+                <button onclick="switchTab('daily')" class="flex items-center gap-1.5 text-[11px] font-medium text-sage-700 bg-sage-100/80 hover:bg-sage-100 px-2.5 py-1.5 rounded-full transition-colors" title="Daily notification settings">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                    <span id="header-notif-status">Daily On</span>
+                </button>
+
+                <!-- Circular User Profile Avatar Button -->
+                <button onclick="openProfileModal()" id="header-profile-btn" class="w-9 h-9 rounded-full bg-lavender-100 border-2 border-white shadow-sm overflow-hidden flex items-center justify-center text-lavender-500 hover:ring-2 hover:ring-sage-200 transition-all shrink-0" title="Edit your profile" aria-label="Open profile settings">
+                    <span id="header-avatar-initials" class="text-xs font-semibold tracking-tight">SP</span>
+                    <img id="header-avatar-img" src="" alt="Profile photo" class="w-full h-full object-cover hidden" />
+                </button>
+            </div>
+        </header>
+
+        <!-- Scrollable Content Area -->
+        <main class="flex-1 overflow-y-auto no-scrollbar px-5 pt-5 pb-28 space-y-5">
+
+            <!-- ========================================= -->
+            <!-- TAB 1: CALM (Home & Reset)                -->
+            <!-- ========================================= -->
+            <section id="tab-calm" class="tab-panel space-y-5">
+                <!-- Warm Greeting -->
+                <div class="px-1">
+                    <p id="greeting-time" class="text-xs font-medium uppercase tracking-wider text-sage-600 mb-1">A quiet moment for you</p>
+                    <h2 class="font-serif text-2xl text-ink-900 leading-snug">Take a breath, you're doing great.</h2>
+                </div>
+
+                <!-- Guided Breathing Exercise Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-card border border-cream-200/80 text-center">
+                    <!-- Pattern Selector Pills -->
+                    <div class="inline-flex bg-cream-100 p-1 rounded-2xl mb-6">
+                        <button id="mode-quick" onclick="setBreathingMode('quick')" class="px-4 py-1.5 rounded-xl text-xs font-medium transition-all bg-white text-sage-700 shadow-sm">
+                            Quick Reset (4-4-4)
+                        </button>
+                        <button id="mode-deep" onclick="setBreathingMode('deep')" class="px-4 py-1.5 rounded-xl text-xs font-medium transition-all text-ink-700 hover:text-ink-900">
+                            Deep Calm (4-7-8)
+                        </button>
+                    </div>
+
+                    <!-- Breathing Animation Container -->
+                    <div class="relative w-48 h-48 mx-auto flex items-center justify-center my-2">
+                        <!-- Outer Soft Halo -->
+                        <div id="breath-circle-outer" class="absolute inset-0 rounded-full bg-sage-100/70 scale-75"></div>
+                        <!-- Inner Core Circle -->
+                        <div id="breath-circle-inner" class="relative w-32 h-32 rounded-full bg-sage-400/30 border-2 border-sage-400/40 flex flex-col items-center justify-center scale-90 shadow-inner">
+                            <span id="breath-phase-text" class="font-serif text-lg font-medium text-sage-700">Ready</span>
+                            <span id="breath-timer-text" class="text-xs font-semibold text-sage-600 mt-0.5 tabular-nums">Tap Start</span>
+                        </div>
+                    </div>
+
+                    <p id="breath-instruction" class="text-xs text-ink-700/80 mt-4 mb-5 min-h-[1rem]">
+                        Inhale gently for 4s, hold 4s, exhale 4s.
+                    </p>
+
+                    <!-- Controls -->
+                    <div class="flex items-center justify-center gap-3">
+                        <button id="breath-toggle-btn" onclick="toggleBreathing()" class="px-8 py-3 rounded-2xl bg-sage-500 hover:bg-sage-600 active:scale-[0.98] text-white text-sm font-medium shadow-sm transition-all flex items-center gap-2">
+                            <svg id="breath-icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <svg id="breath-icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            <span id="breath-btn-label">Start Breathing</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Featured Daily Encouraging Quote Card -->
+                <div class="bg-lavender-50 rounded-3xl p-6 shadow-card border border-lavender-200/70 relative overflow-hidden">
+                    <!-- Decorative soft shape -->
+                    <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-lavender-200/40 pointer-events-none"></div>
+
+                    <div class="flex items-center justify-between mb-3 relative z-10">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-lavender-500 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-lavender-400"></span>
+                            Encouragement for Today
+                        </span>
+                        <button id="quote-fav-btn" onclick="toggleFavoriteCurrentQuote()" class="p-2 rounded-full bg-white/80 hover:bg-white text-ink-700 transition-all shadow-sm" aria-label="Save quote to favorites">
+                            <svg id="quote-fav-icon" class="w-4 h-4 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <blockquote id="featured-quote-text" class="font-serif text-lg text-ink-900 leading-relaxed mb-4 relative z-10">
+                        "There is no way to be a perfect parent, and a million ways to be a good one."
+                    </blockquote>
+                    <p id="featured-quote-author" class="text-xs font-medium text-lavender-500 mb-5 relative z-10">
+                        — Jill Churchill
+                    </p>
+
+                    <div class="flex items-center gap-2 relative z-10">
+                        <button onclick="showNextQuote()" class="flex-1 py-2.5 px-4 rounded-xl bg-white hover:bg-lavender-100/70 text-ink-800 text-xs font-medium border border-lavender-200/80 transition-all flex items-center justify-center gap-1.5">
+                            <svg class="w-3.5 h-3.5 text-lavender-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            New Quote
+                        </button>
+                        <button onclick="copyCurrentQuote()" class="py-2.5 px-4 rounded-xl bg-white/70 hover:bg-white text-ink-700 text-xs font-medium border border-lavender-200/60 transition-all" aria-label="Copy quote">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- TAB 2: LAUGHS (Parent Jokes by Age Group) -->
+            <!-- ========================================= -->
+            <section id="tab-laughs" class="tab-panel hidden space-y-4">
+                <div class="flex items-end justify-between px-1">
+                    <div>
+                        <p class="text-xs font-medium uppercase tracking-wider text-terracotta-500 mb-1">Comic Relief</p>
+                        <h2 class="font-serif text-2xl text-ink-900">Parent Laughs</h2>
+                    </div>
+                    <button onclick="highlightRandomJoke()" class="text-xs font-medium bg-terracotta-100 hover:bg-terracotta-200/80 text-terracotta-500 px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                        </svg>
+                        Random Joke
+                    </button>
+                </div>
+
+                <!-- Age Group Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 px-1">
+                    <button onclick="filterJokes('All')" data-age="All" class="joke-filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-terracotta-400 text-white shadow-sm transition-all">All</button>
+                    <button onclick="filterJokes('Toddlers')" data-age="Toddlers" class="joke-filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-ink-700 border border-cream-200 hover:border-terracotta-200 transition-all">Toddlers</button>
+                    <button onclick="filterJokes('Little Kids')" data-age="Little Kids" class="joke-filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-ink-700 border border-cream-200 hover:border-terracotta-200 transition-all">Little Kids</button>
+                    <button onclick="filterJokes('Tweens')" data-age="Tweens" class="joke-filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-ink-700 border border-cream-200 hover:border-terracotta-200 transition-all">Tweens</button>
+                    <button onclick="filterJokes('Teens')" data-age="Teens" class="joke-filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-ink-700 border border-cream-200 hover:border-terracotta-200 transition-all">Teens</button>
+                </div>
+
+                <!-- Joke Cards Container -->
+                <div id="jokes-container" class="space-y-3.5">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- TAB 3: PLAY (Easy Word Scramble Game)     -->
+            <!-- ========================================= -->
+            <section id="tab-play" class="tab-panel hidden space-y-5">
+                <div class="flex items-end justify-between px-1">
+                    <div>
+                        <p class="text-xs font-medium uppercase tracking-wider text-sage-600 mb-1">Light Mind Refresh</p>
+                        <h2 class="font-serif text-2xl text-ink-900">Cozy Word Scramble</h2>
+                    </div>
+                    <!-- Counter -->
+                    <div class="bg-sage-100 px-3 py-1.5 rounded-2xl text-center">
+                        <span id="scramble-score" class="text-sm font-semibold text-sage-700 block leading-none">0</span>
+                        <span class="text-[10px] font-medium text-sage-600">Solved</span>
+                    </div>
+                </div>
+
+                <!-- Game Card -->
+                <div class="bg-white rounded-3xl p-6 shadow-card border border-cream-200/80 space-y-5 text-center">
+                    <p class="text-xs text-ink-700/80 leading-relaxed">
+                        Tap the letters in order to gently spell a calming word. No timer, no pressure.
+                    </p>
+
+                    <!-- Hint Display -->
+                    <div id="scramble-hint-box" class="hidden bg-lavender-50 border border-lavender-200/60 text-lavender-500 text-xs font-medium rounded-2xl py-2.5 px-4">
+                        Hint: <span id="scramble-hint-text"></span>
+                    </div>
+
+                    <!-- Built Answer Slots -->
+                    <div>
+                        <span class="text-[11px] font-medium uppercase tracking-wider text-ink-700/60 block mb-2">Your Word</span>
+                        <div id="scramble-answer-slots" class="flex flex-wrap items-center justify-center gap-2 min-h-[52px]">
+                            <!-- Answer tiles rendered here -->
+                        </div>
+                    </div>
+
+                    <!-- Celebration Banner -->
+                    <div id="scramble-success" class="hidden animate-pop bg-sage-50 border border-sage-200 rounded-2xl py-3 px-4">
+                        <p class="font-serif text-base font-medium text-sage-700">✨ Lovely! You found it!</p>
+                        <p class="text-xs text-sage-600 mt-0.5">Taking a quiet second to smile.</p>
+                    </div>
+
+                    <!-- Scrambled Letter Bank -->
+                    <div class="pt-1">
+                        <span class="text-[11px] font-medium uppercase tracking-wider text-ink-700/60 block mb-2">Tap to Pick</span>
+                        <div id="scramble-letter-bank" class="flex flex-wrap items-center justify-center gap-2 min-h-[52px]">
+                            <!-- Scrambled tiles rendered here -->
+                        </div>
+                    </div>
+
+                    <!-- Optional Keyboard Input for desktop convenience -->
+                    <div class="pt-1">
+                        <input id="scramble-typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters"
+                            placeholder="Or type your guess here..."
+                            class="w-full text-center text-sm tracking-widest uppercase bg-cream-50 border border-cream-200 rounded-2xl py-2.5 px-4 text-ink-900 placeholder:normal-case placeholder:tracking-normal placeholder:text-ink-700/40 focus:outline-none focus:border-sage-400 transition-colors"
+                            oninput="handleTypingGuess(this.value)" />
+                    </div>
+
+                    <!-- Game Controls -->
+                    <div class="flex items-center justify-center gap-2 pt-2">
+                        <button onclick="showScrambleHint()" class="flex-1 py-2.5 rounded-xl bg-lavender-50 hover:bg-lavender-100 text-lavender-500 text-xs font-medium transition-colors">
+                            Hint
+                        </button>
+                        <button onclick="shuffleCurrentScramble()" class="flex-1 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-ink-700 text-xs font-medium transition-colors">
+                            Shuffle
+                        </button>
+                        <button id="scramble-next-btn" onclick="nextScrambleWord()" class="flex-1 py-2.5 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-medium transition-colors shadow-sm">
+                            Skip / Next
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- TAB 4: JOURNAL ('How I Conquered Today')  -->
+            <!-- ========================================= -->
+            <section id="tab-journal" class="tab-panel hidden space-y-5">
+                <div class="px-1">
+                    <p class="text-xs font-medium uppercase tracking-wider text-terracotta-500 mb-1">Daily Diary</p>
+                    <h2 class="font-serif text-2xl text-ink-900 leading-snug">How I Conquered Today</h2>
+                    <p class="text-xs text-ink-700/80 mt-1.5 leading-relaxed">
+                        Big or small, every win counts. How did you conquer being a parent today?
+                    </p>
+                </div>
+
+                <!-- Entry Composer Card -->
+                <div class="bg-white rounded-3xl p-5 shadow-card border border-cream-200/80 space-y-4">
+                    <!-- Date Row -->
+                    <div class="flex items-center justify-between gap-3">
+                        <label for="journal-date" class="text-xs font-semibold text-ink-800">Date</label>
+                        <input type="date" id="journal-date"
+                            class="bg-cream-50 border border-cream-200 rounded-xl px-3 py-1.5 text-xs font-medium text-ink-900 focus:outline-none focus:border-sage-400" />
+                    </div>
+
+                    <!-- Quick Win / Mood Tags -->
+                    <div>
+                        <span class="text-xs font-semibold text-ink-800 block mb-2">Pick a Win Tag</span>
+                        <div class="flex flex-wrap gap-1.5" id="journal-tag-selector">
+                            <button type="button" onclick="selectJournalTag('Patience Pro')" data-tag="Patience Pro" class="journal-tag-pill px-3 py-1.5 rounded-full text-[11px] font-medium bg-sage-500 text-white shadow-sm transition-all">Patience Pro</button>
+                            <button type="button" onclick="selectJournalTag('Made Them Laugh')" data-tag="Made Them Laugh" class="journal-tag-pill px-3 py-1.5 rounded-full text-[11px] font-medium bg-cream-100 text-ink-700 hover:bg-sage-50 transition-all">Made Them Laugh</button>
+                            <button type="button" onclick="selectJournalTag('Survived Chaos')" data-tag="Survived Chaos" class="journal-tag-pill px-3 py-1.5 rounded-full text-[11px] font-medium bg-cream-100 text-ink-700 hover:bg-sage-50 transition-all">Survived Chaos</button>
+                            <button type="button" onclick="selectJournalTag('Bedtime Boss')" data-tag="Bedtime Boss" class="journal-tag-pill px-3 py-1.5 rounded-full text-[11px] font-medium bg-cream-100 text-ink-700 hover:bg-sage-50 transition-all">Bedtime Boss</button>
+                            <button type="button" onclick="selectJournalTag('Self-Care Win')" data-tag="Self-Care Win" class="journal-tag-pill px-3 py-1.5 rounded-full text-[11px] font-medium bg-cream-100 text-ink-700 hover:bg-sage-50 transition-all">Self-Care Win</button>
+                        </div>
+                    </div>
+
+                    <!-- Optional Title -->
+                    <div>
+                        <input type="text" id="journal-title" maxlength="80" placeholder="Win title (optional, e.g., Survived grocery shopping)"
+                            class="w-full bg-cream-50 border border-cream-200 rounded-2xl px-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-700/45 focus:outline-none focus:border-sage-400 transition-colors" />
+                    </div>
+
+                    <!-- Notes / Reflections Textarea -->
+                    <div>
+                        <textarea id="journal-note" rows="3" placeholder="Write a gentle note about your moment, victory, or reflection..."
+                            class="w-full bg-cream-50 border border-cream-200 rounded-2xl px-4 py-3 text-sm text-ink-900 placeholder:text-ink-700/45 focus:outline-none focus:border-sage-400 transition-colors resize-none leading-relaxed"></textarea>
+                    </div>
+
+                    <!-- Photo Upload Area + Live Preview -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="journal-photo-input" class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-lavender-50 hover:bg-lavender-100 text-lavender-500 text-xs font-medium border border-lavender-200/70 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span>Add a Photo</span>
+                            </label>
+                            <input type="file" id="journal-photo-input" accept="image/*" class="hidden" onchange="handleJournalPhotoSelect(event)" />
+                            <span id="journal-photo-status" class="text-[11px] text-ink-700/60">Optional snapshot</span>
+                        </div>
+
+                        <!-- Live Thumbnail Preview -->
+                        <div id="journal-photo-preview-wrap" class="hidden relative rounded-2xl overflow-hidden border border-cream-200 bg-cream-100">
+                            <img id="journal-photo-preview" src="" alt="Selected memory preview" class="w-full h-40 object-cover" />
+                            <button type="button" onclick="clearJournalPhotoPreview()" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-ink-900/75 hover:bg-ink-900 text-white flex items-center justify-center shadow-md transition-colors" title="Remove photo" aria-label="Remove photo">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Save Button -->
+                    <button type="button" onclick="saveJournalEntry()" class="w-full py-3 rounded-2xl bg-sage-500 hover:bg-sage-600 active:scale-[0.98] text-white text-sm font-medium shadow-sm transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Save My Win
+                    </button>
+                </div>
+
+                <!-- Past Entries Feed -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="font-serif text-lg text-ink-900">Your Parenting Wins</h3>
+                        <span id="journal-count" class="text-xs font-medium text-terracotta-500 bg-terracotta-100 px-2.5 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="journal-entries-list" class="space-y-3.5">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================= -->
+            <!-- TAB 5: DAILY POP-UP (Settings & Favorites)-->
+            <!-- ========================================= -->
+            <section id="tab-daily" class="tab-panel hidden space-y-5">
+                <div class="px-1">
+                    <p class="text-xs font-medium uppercase tracking-wider text-sage-600 mb-1">Gentle Reminders</p>
+                    <h2 class="font-serif text-2xl text-ink-900">Daily Quote Pop-Up</h2>
+                </div>
+
+                <!-- Settings Card -->
+                <div class="bg-white rounded-3xl p-5 shadow-card border border-cream-200/80 space-y-5">
+                    <!-- Toggle Row -->
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-sm font-semibold text-ink-900">Daily Relaxing Quote</h3>
+                            <p class="text-xs text-ink-700/70 mt-0.5">Receive a gentle pop-up each day</p>
+                        </div>
+                        <div class="relative inline-block w-12 align-middle select-none shrink-0">
+                            <input type="checkbox" id="daily-notif-toggle" onchange="saveNotificationSettings()" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-cream-200 appearance-none cursor-pointer transition-all duration-200 right-6"/>
+                            <label for="daily-notif-toggle" class="toggle-label block overflow-hidden h-6 rounded-full bg-cream-200 cursor-pointer transition-colors duration-200"></label>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-cream-200/70 pt-4 flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-sm font-semibold text-ink-900">Preferred Time</h3>
+                            <p class="text-xs text-ink-700/70 mt-0.5">When you usually need a pause</p>
+                        </div>
+                        <input type="time" id="daily-notif-time" value="09:00" onchange="saveNotificationSettings()"
+                            class="bg-cream-50 border border-cream-200 rounded-xl px-3 py-2 text-sm font-medium text-ink-900 focus:outline-none focus:border-sage-400" />
+                    </div>
+
+                    <!-- Preview Button -->
+                    <div class="pt-1">
+                        <button onclick="previewPhonePopup()" class="w-full py-3.5 px-4 rounded-2xl bg-sage-500 hover:bg-sage-600 active:scale-[0.98] text-white text-sm font-medium shadow-sm transition-all flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                            </svg>
+                            Preview Phone Pop-Up
+                        </button>
+                        <p class="text-[11px] text-center text-ink-700/60 mt-2.5 leading-relaxed">
+                            This simulates how the daily notification banner appears on your phone.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Install App (PWA) Card -->
+                <div class="bg-sage-50/90 rounded-3xl p-5 shadow-card border border-sage-200/80 space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-white border border-sage-200 flex items-center justify-center shrink-0 shadow-sm">
+                                <svg class="w-5 h-5 text-sage-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-ink-900">Install on Your Phone</h3>
+                                <p id="pwa-status-text" class="text-[11px] text-sage-700 mt-0.5">Use offline like a native app</p>
+                            </div>
+                        </div>
+                        <span id="pwa-ready-badge" class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-sage-700 border border-sage-200/80 shrink-0">PWA Ready</span>
+                    </div>
+
+                    <!-- Native Install Prompt Button (Enabled when beforeinstallprompt fires) -->
+                    <button id="pwa-install-btn" type="button" onclick="triggerPWAInstall()"
+                        class="w-full py-3 px-4 rounded-2xl bg-sage-500 hover:bg-sage-600 active:scale-[0.98] text-white text-sm font-medium shadow-sm transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span id="pwa-install-btn-label">Install App</span>
+                    </button>
+
+                    <!-- Friendly Platform Instructions -->
+                    <div class="grid grid-cols-1 gap-2.5 pt-1">
+                        <div class="bg-white/80 rounded-2xl p-3 border border-sage-100 flex items-start gap-2.5">
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-cream-100 text-ink-800 shrink-0">iPhone</span>
+                            <p class="text-[11px] text-ink-700 leading-relaxed">
+                                Open in Safari, tap <strong>Share</strong> (square with arrow), then select <strong>Add to Home Screen</strong>.
+                            </p>
+                        </div>
+                        <div class="bg-white/80 rounded-2xl p-3 border border-sage-100 flex items-start gap-2.5">
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-cream-100 text-ink-800 shrink-0">Android</span>
+                            <p class="text-[11px] text-ink-700 leading-relaxed">
+                                Tap <strong>Install App</strong> above, or open Chrome Menu <strong>⋮</strong> → <strong>Add to Home screen</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Collapsible Hosting Helper Drawer (manifest.json & sw.js) -->
+                    <div class="border-t border-sage-200/70 pt-3">
+                        <button type="button" onclick="toggleHostingDrawer()" class="w-full flex items-center justify-between text-xs font-medium text-sage-700 hover:text-ink-900 transition-colors py-1">
+                            <span>Hosting Files (manifest.json &amp; sw.js)</span>
+                            <svg id="hosting-drawer-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+
+                        <div id="hosting-drawer" class="hidden mt-3 space-y-3">
+                            <p class="text-[11px] text-ink-700/80 leading-relaxed">
+                                For full production offline caching on <strong>Netlify Drop</strong>, <strong>Vercel</strong>, or <strong>GitHub Pages</strong>, place these two files next to your <code class="bg-white px-1 py-0.5 rounded text-[10px]">index.html</code>:
+                            </p>
+
+                            <!-- manifest.json helper -->
+                            <div class="bg-white rounded-2xl p-3 border border-sage-200/70 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-semibold text-ink-900">manifest.json</span>
+                                    <button type="button" onclick="copyHostingFile('manifest')" class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-sage-100 hover:bg-sage-200/80 text-sage-700 transition-colors">
+                                        Copy
+                                    </button>
+                                </div>
+                                <pre id="pwa-manifest-code" class="text-[10px] text-ink-700 bg-cream-50 rounded-xl p-2.5 overflow-x-auto max-h-28 leading-relaxed border border-cream-200/70"></pre>
+                            </div>
+
+                            <!-- sw.js helper -->
+                            <div class="bg-white rounded-2xl p-3 border border-sage-200/70 space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-semibold text-ink-900">sw.js</span>
+                                    <button type="button" onclick="copyHostingFile('sw')" class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-sage-100 hover:bg-sage-200/80 text-sage-700 transition-colors">
+                                        Copy
+                                    </button>
+                                </div>
+                                <pre id="pwa-sw-code" class="text-[10px] text-ink-700 bg-cream-50 rounded-xl p-2.5 overflow-x-auto max-h-28 leading-relaxed border border-cream-200/70"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Saved Favorites Section -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="font-serif text-lg text-ink-900">Saved Favorites</h3>
+                        <span id="favorites-count" class="text-xs font-medium text-lavender-500 bg-lavender-100 px-2.5 py-0.5 rounded-full">0</span>
+                    </div>
+                    <div id="favorites-list" class="space-y-3">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation Bar (5 Tabs, Mobile-App Style) -->
+        <nav class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-cream-200/80 shadow-nav px-1.5 pt-2 pb-4 sm:pb-5 flex items-center justify-around z-30">
+            <button onclick="switchTab('calm')" data-tab="calm" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl transition-colors text-sage-600">
+                <div class="nav-pill p-1.5 rounded-xl bg-sage-100 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.5 3.5 3.5 6.5 7 7-3.5.5-6.5 3.5-7 7-.5-3.5-3.5-6.5-7-7 3.5-.5 6.5-3.5 7-7z"/>
+                    </svg>
+                </div>
+                <span class="text-[10px] font-medium">Calm</span>
+            </button>
+
+            <button onclick="switchTab('laughs')" data-tab="laughs" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl transition-colors text-ink-700/60 hover:text-ink-900">
+                <div class="nav-pill p-1.5 rounded-xl bg-transparent transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <span class="text-[10px] font-medium">Laughs</span>
+            </button>
+
+            <button onclick="switchTab('play')" data-tab="play" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl transition-colors text-ink-700/60 hover:text-ink-900">
+                <div class="nav-pill p-1.5 rounded-xl bg-transparent transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
+                    </svg>
+                </div>
+                <span class="text-[10px] font-medium">Play</span>
+            </button>
+
+            <button onclick="switchTab('journal')" data-tab="journal" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl transition-colors text-ink-700/60 hover:text-ink-900">
+                <div class="nav-pill p-1.5 rounded-xl bg-transparent transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <span class="text-[10px] font-medium">Journal</span>
+            </button>
+
+            <button onclick="switchTab('daily')" data-tab="daily" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-2.5 rounded-2xl transition-colors text-ink-700/60 hover:text-ink-900">
+                <div class="nav-pill p-1.5 rounded-xl bg-transparent transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                    </svg>
+                </div>
+                <span class="text-[10px] font-medium">Daily</span>
+            </button>
+        </nav>
+
+        <!-- ========================================= -->
+        <!-- PROFILE MODAL (Photo Upload & Name)       -->
+        <!-- ========================================= -->
+        <div id="profile-modal" class="hidden absolute inset-0 z-50 flex items-center justify-center p-5 bg-ink-900/40 backdrop-blur-xs modal-backdrop" onclick="handleBackdropClose(event, 'profile-modal')">
+            <div class="w-full max-w-[360px] bg-cream-50 rounded-3xl p-6 shadow-toast border border-white space-y-5 modal-sheet animate-pop">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-serif text-xl text-ink-900">Your Profile</h3>
+                    <button onclick="closeProfileModal()" class="p-1.5 rounded-full bg-cream-100 hover:bg-cream-200 text-ink-700 transition-colors" aria-label="Close profile">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Avatar Preview + Upload Controls -->
+                <div class="flex flex-col items-center gap-3">
+                    <div class="w-24 h-24 rounded-full bg-lavender-100 border-4 border-white shadow-card overflow-hidden flex items-center justify-center text-lavender-500">
+                        <span id="profile-avatar-initials" class="font-serif text-2xl font-semibold">SP</span>
+                        <img id="profile-avatar-img" src="" alt="Your profile photo" class="w-full h-full object-cover hidden" />
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <label for="profile-photo-input" class="cursor-pointer px-4 py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-medium shadow-sm transition-colors">
+                            Upload Photo
+                        </label>
+                        <input type="file" id="profile-photo-input" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event)" />
+                        <button type="button" id="profile-remove-photo-btn" onclick="resetProfilePhoto()" class="px-3.5 py-2 rounded-xl bg-cream-100 hover:bg-terracotta-50 text-ink-700 hover:text-terracotta-500 text-xs font-medium transition-colors">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Display Name & Affirmation -->
+                <div class="space-y-3">
+                    <div>
+                        <label for="profile-name-input" class="text-xs font-semibold text-ink-800 block mb-1">Display Name</label>
+                        <input type="text" id="profile-name-input" maxlength="32" placeholder="Super Parent"
+                            class="w-full bg-white border border-cream-200 rounded-2xl px-4 py-2.5 text-sm text-ink-900 focus:outline-none focus:border-sage-400" />
+                    </div>
+                    <div>
+                        <label for="profile-tagline-input" class="text-xs font-semibold text-ink-800 block mb-1">Personal Affirmation</label>
+                        <input type="text" id="profile-tagline-input" maxlength="80" placeholder="Showing up with love, one breath at a time."
+                            class="w-full bg-white border border-cream-200 rounded-2xl px-4 py-2.5 text-sm text-ink-900 focus:outline-none focus:border-sage-400" />
+                    </div>
+                </div>
+
+                <button type="button" onclick="saveProfile()" class="w-full py-3 rounded-2xl bg-sage-500 hover:bg-sage-600 text-white text-sm font-medium shadow-sm transition-all">
+                    Save Profile
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================= -->
+        <!-- JOURNAL PHOTO LIGHTBOX MODAL              -->
+        <!-- ========================================= -->
+        <div id="lightbox-modal" class="hidden absolute inset-0 z-50 flex items-center justify-center p-4 bg-ink-900/80 backdrop-blur-xs" onclick="closeLightbox()">
+            <div class="relative max-w-full max-h-[85%] flex flex-col items-center">
+                <img id="lightbox-img" src="" alt="Full view parenting win photo" class="max-w-full max-h-[75vh] rounded-2xl shadow-2xl border-2 border-white/20 object-contain" />
+                <button onclick="closeLightbox()" class="mt-3 px-4 py-1.5 rounded-full bg-white/90 text-ink-900 text-xs font-medium shadow-md">
+                    Close
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================= -->
+        <!-- DELETE CONFIRMATION MODAL (No confirm())  -->
+        <!-- ========================================= -->
+        <div id="delete-modal" class="hidden absolute inset-0 z-50 flex items-center justify-center p-5 bg-ink-900/40 backdrop-blur-xs" onclick="handleBackdropClose(event, 'delete-modal')">
+            <div class="w-full max-w-[320px] bg-white rounded-3xl p-6 shadow-toast text-center space-y-4 animate-pop">
+                <div class="w-11 h-11 rounded-2xl bg-terracotta-50 text-terracotta-500 mx-auto flex items-center justify-center">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-serif text-lg text-ink-900">Delete this win?</h3>
+                    <p class="text-xs text-ink-700/75 mt-1">This diary entry will be gently removed from your journal.</p>
+                </div>
+                <div class="flex items-center gap-2.5 pt-1">
+                    <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-ink-800 text-xs font-medium transition-colors">
+                        Cancel
+                    </button>
+                    <button onclick="confirmDeleteJournalEntry()" class="flex-1 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-400 text-white text-xs font-medium transition-colors">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        /* =========================================================
+           DATA: Quotes, Parent Jokes, and Word Scramble Puzzles
+           ========================================================= */
+        const QUOTES = [
+            { id: 'q1', text: "There is no way to be a perfect parent, and a million ways to be a good one.", author: "Jill Churchill" },
+            { id: 'q2', text: "You are enough, exactly as you are, on the calm days and on the loud ones.", author: "Breathe & Bloom" },
+            { id: 'q3', text: "The days are long, but the years are short. Give yourself grace in the middle of both.", author: "Gretchen Rubin" },
+            { id: 'q4', text: "Resting is not giving up. A calm parent is a gift to yourself and your family.", author: "Breathe & Bloom" },
+            { id: 'q5', text: "Your children don't need perfection; they need your presence, your warmth, and your love.", author: "L.R. Knost" },
+            { id: 'q6', text: "If today feels heavy, put down what you don't need to carry tonight. Tomorrow is a fresh start.", author: "Breathe & Bloom" },
+            { id: 'q7', text: "Small moments of patience build a lifetime of trust.", author: "Breathe & Bloom" },
+            { id: 'q8', text: "Even on the days you feel like you're dropping the ball, you are still catching the ones that matter most.", author: "Breathe & Bloom" },
+            { id: 'q9', text: "Let the laundry wait a little longer. Take five quiet minutes just to breathe.", author: "Breathe & Bloom" },
+            { id: 'q10', text: "You are raising humans who will remember how safe and loved they felt with you.", author: "Breathe & Bloom" },
+            { id: 'q11', text: "Behind every young child who believes in themselves is a parent who believed first.", author: "Matthew L. Jacobson" },
+            { id: 'q12', text: "It is okay to apologize to your kids. It teaches them that love always makes room for repair.", author: "Breathe & Bloom" },
+            { id: 'q13', text: "Inhale calm. Exhale the pressure to do it all today.", author: "Breathe & Bloom" },
+            { id: 'q14', text: "A warm hug resets more than any lecture ever could.", author: "Breathe & Bloom" },
+            { id: 'q15', text: "You are doing better than your tired mind is telling you right now.", author: "Breathe & Bloom" },
+            { id: 'q16', text: "Celebrate the tiny wins: everyone is fed, someone smiled, and you made it through the day.", author: "Breathe & Bloom" }
+        ];
+
+        const JOKES = [
+            // Toddlers (4)
+            { id: 'j1', age: 'Toddlers', setup: "Why did I negotiate with a 2-year-old for 20 minutes?", punchline: "Because apparently I wanted to see if the blue cup really does taste different than the green cup." },
+            { id: 'j2', age: 'Toddlers', setup: "What is the fastest object in the known universe?", punchline: "A toddler right after you calmly ask, 'What's in your mouth?'" },
+            { id: 'j3', age: 'Toddlers', setup: "How do you know a toddler is genuinely tired?", punchline: "They start crying because their shadow won't stop following them." },
+            { id: 'j4', age: 'Toddlers', setup: "Why did I slice the sandwich into triangles today?", punchline: "To watch my toddler burst into tears because they wanted squares—which I cut yesterday." },
+            // Little Kids (4)
+            { id: 'j5', age: 'Little Kids', setup: "What's a 6-year-old's favorite bedtime delay tactic?", punchline: "Suddenly remembering a deeply philosophical question about dinosaurs at 8:59 PM." },
+            { id: 'j6', age: 'Little Kids', setup: "Why do parents whisper when opening a snack wrapper?", punchline: "Because little kids have the hearing sensitivity of a submarine sonar operator." },
+            { id: 'j7', age: 'Little Kids', setup: "What did the kid say when I asked them to clean their room?", punchline: "'I can't! My arms are tired from drawing on the wall earlier.'" },
+            { id: 'j8', age: 'Little Kids', setup: "Why is stepping on a LEGO like parenting?", punchline: "You never see it coming, it hurts deeply, and somehow you still have to keep smiling." },
+            // Tweens (4)
+            { id: 'j9', age: 'Tweens', setup: "What is the universal language of an 11-year-old?", punchline: "A dramatic sigh paired with the phrase 'That's literally so cringe.'" },
+            { id: 'j10', age: 'Tweens', setup: "How do you make a tween instantly disappear?", punchline: "Ask them to put their shoes away before their friends arrive." },
+            { id: 'j11', age: 'Tweens', setup: "Why did my tween ask for privacy in the kitchen?", punchline: "To make a 4-layer gourmet snack that leaves every single spoon in the sink." },
+            { id: 'j12', age: 'Tweens', setup: "What's the difference between a tween and a magician?", punchline: "A magician makes rabbits disappear; a tween makes 47 towels vanish into their bedroom." },
+            // Teens (4)
+            { id: 'j13', age: 'Teens', setup: "How do you get a teenager to talk about their day?", punchline: "Easy—wait until you're about to fall asleep at 11:30 PM, then suddenly they have a TED Talk ready." },
+            { id: 'j14', age: 'Teens', setup: "Why did the teen stare at the open fridge for 10 full minutes?", punchline: "Hoping that lowering their standards would magically spawn leftover pizza." },
+            { id: 'j15', age: 'Teens', setup: "What does 'I'll do it in a minute' mean in teenager years?", punchline: "Somewhere between three business days and the next solar eclipse." },
+            { id: 'j16', age: 'Teens', setup: "Why did I ask my teen to text me when they got there?", punchline: "Because I love receiving the classic, heartfelt reply: 'K'." }
+        ];
+
+        const SCRAMBLE_WORDS = [
+            { word: 'PEACE', hint: 'A quiet, calm feeling inside.' },
+            { word: 'BREATHE', hint: 'Take a slow inhale and exhale.' },
+            { word: 'COZY', hint: 'Warm, soft, and comfortable.' },
+            { word: 'LAUGH', hint: 'The sound a good joke brings out.' },
+            { word: 'NAPTIME', hint: 'A parent’s favorite hour of the afternoon.' },
+            { word: 'COFFEE', hint: 'A warm morning hug in a mug.' },
+            { word: 'CALM', hint: 'Still and gentle, like quiet water.' },
+            { word: 'SMILE', hint: 'A small curve that brightens a room.' },
+            { word: 'HUG', hint: 'The best kind of warm reset.' },
+            { word: 'STILL', hint: 'Unmoving and peaceful for a moment.' },
+            { word: 'GRACE', hint: 'Kindness and patience toward yourself.' },
+            { word: 'JOY', hint: 'A bright little spark of happiness.' },
+            { word: 'QUIET', hint: 'When the whole house finally settles down.' },
+            { word: 'RELAX', hint: 'Let your shoulders drop and soften.' },
+            { word: 'WARMTH', hint: 'The feeling of a sunny afternoon or blanket.' }
+        ];
+
+        /* =========================================================
+           STATE & LOCALSTORAGE
+           ========================================================= */
+        const STORAGE_KEYS = {
+            favorites: 'bb_favorites_v1',
+            notifEnabled: 'bb_notif_enabled_v1',
+            notifTime: 'bb_notif_time_v1',
+            solvedCount: 'bb_scramble_solved_v1',
+            profile: 'bb_profile_v1',
+            journal: 'bb_journal_v1'
+        };
+
+        let currentQuoteIndex = 0;
+        let favorites = loadJSON(STORAGE_KEYS.favorites, ['q1']);
+        let currentJokeFilter = 'All';
+        let revealedJokes = new Set();
+
+        // Profile state
+        let userProfile = loadJSON(STORAGE_KEYS.profile, {
+            name: 'Super Parent',
+            tagline: 'Showing up with love, one breath at a time.',
+            photo: null
+        });
+
+        // Journal state
+        let journalEntries = loadJSON(STORAGE_KEYS.journal, []);
+        let selectedJournalTag = 'Patience Pro';
+        let pendingJournalPhoto = null;
+        let pendingDeleteId = null;
+
+        // Breathing state
+        let breathMode = 'quick'; // 'quick' (4-4-4) or 'deep' (4-7-8)
+        let breathRunning = false;
+        let breathInterval = null;
+        let breathPhaseIdx = 0;
+        let breathSecondsLeft = 0;
+
+        // Word scramble state
+        let scrambleIndex = 0;
+        let scrambleLetters = []; // array of { char, id, used }
+        let selectedLetters = []; // array of { char, id }
+        let scrambleSolved = false;
+        let solvedCount = parseInt(localStorage.getItem(STORAGE_KEYS.solvedCount) || '0', 10);
+
+        let pushBannerTimer = null;
+
+        function loadJSON(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function saveJSON(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {
+                // Ignore storage quota issues
+            }
+        }
+
+        /* =========================================================
+           INITIALIZATION
+           ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            updateTimeGreeting();
+            renderFeaturedQuote();
+            renderJokes();
+            initScrambleWord();
+            loadNotificationSettings();
+            renderFavorites();
+            renderProfileUI();
+            initJournalDate();
+            renderJournalEntries();
+            document.getElementById('scramble-score').textContent = solvedCount;
+        });
+
+        function updateTimeGreeting() {
+            const hour = new Date().getHours();
+            const firstName = (userProfile.name || '').trim().split(' ')[0];
+            const suffix = firstName && firstName !== 'Super' ? `, ${firstName}` : '';
+            const el = document.getElementById('greeting-time');
+            if (hour < 12) el.textContent = `Good morning${suffix} — a gentle start`;
+            else if (hour < 17) el.textContent = `Good afternoon${suffix} — pause & reset`;
+            else el.textContent = `Good evening${suffix} — unwind gently`;
+        }
+
+        /* =========================================================
+           NAVIGATION
+           ========================================================= */
+        function switchTab(tabName) {
+            // Hide all panels
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabName);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update bottom nav styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabName;
+                const pill = btn.querySelector('.nav-pill');
+                if (active) {
+                    btn.classList.remove('text-ink-700/60', 'hover:text-ink-900');
+                    btn.classList.add('text-sage-600');
+                    pill.classList.remove('bg-transparent');
+                    pill.classList.add('bg-sage-100');
+                } else {
+                    btn.classList.add('text-ink-700/60', 'hover:text-ink-900');
+                    btn.classList.remove('text-sage-600');
+                    pill.classList.add('bg-transparent');
+                    pill.classList.remove('bg-sage-100');
+                }
+            });
+
+            if (tabName === 'daily') {
+                renderFavorites();
+            } else if (tabName === 'journal') {
+                renderJournalEntries();
+            }
+        }
+
+        /* =========================================================
+           IMAGE COMPRESSION HELPER (Fits safely in localStorage)
+           ========================================================= */
+        function resizeImageFile(file, maxDimension, quality, callback) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    let width = img.width;
+                    let height = img.height;
+                    if (width > maxDimension || height > maxDimension) {
+                        if (width > height) {
+                            height = Math.round((height * maxDimension) / width);
+                            width = maxDimension;
+                        } else {
+                            width = Math.round((width * maxDimension) / height);
+                            height = maxDimension;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    callback(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* =========================================================
+           PROFILE & AVATAR UPLOAD
+           ========================================================= */
+        function getInitials(name) {
+            const parts = (name || 'SP').trim().split(/\s+/);
+            if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+            return parts[0].slice(0, 2).toUpperCase() || 'SP';
+        }
+
+        function renderProfileUI() {
+            const initials = getInitials(userProfile.name);
+            const hasPhoto = Boolean(userProfile.photo);
+
+            // Header avatar
+            document.getElementById('header-avatar-initials').textContent = initials;
+            document.getElementById('header-avatar-initials').classList.toggle('hidden', hasPhoto);
+            const headerImg = document.getElementById('header-avatar-img');
+            headerImg.classList.toggle('hidden', !hasPhoto);
+            if (hasPhoto) headerImg.src = userProfile.photo;
+
+            // Modal avatar
+            document.getElementById('profile-avatar-initials').textContent = initials;
+            document.getElementById('profile-avatar-initials').classList.toggle('hidden', hasPhoto);
+            const modalImg = document.getElementById('profile-avatar-img');
+            modalImg.classList.toggle('hidden', !hasPhoto);
+            if (hasPhoto) modalImg.src = userProfile.photo;
+
+            document.getElementById('profile-remove-photo-btn').classList.toggle('opacity-40', !hasPhoto);
+            updateTimeGreeting();
+        }
+
+        function openProfileModal() {
+            document.getElementById('profile-name-input').value = userProfile.name || '';
+            document.getElementById('profile-tagline-input').value = userProfile.tagline || '';
+            renderProfileUI();
+            document.getElementById('profile-modal').classList.remove('hidden');
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').classList.add('hidden');
+        }
+
+        function handleBackdropClose(event, modalId) {
+            if (event.target.id === modalId) {
+                document.getElementById(modalId).classList.add('hidden');
+            }
+        }
+
+        function handleProfilePhotoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            resizeImageFile(file, 320, 0.82, (dataUrl) => {
+                userProfile.photo = dataUrl;
+                saveJSON(STORAGE_KEYS.profile, userProfile);
+                renderProfileUI();
+                showInlineToast('Profile photo updated');
+            });
+            event.target.value = '';
+        }
+
+        function resetProfilePhoto() {
+            userProfile.photo = null;
+            saveJSON(STORAGE_KEYS.profile, userProfile);
+            renderProfileUI();
+            showInlineToast('Profile photo reset');
+        }
+
+        function saveProfile() {
+            userProfile.name = document.getElementById('profile-name-input').value.trim() || 'Super Parent';
+            userProfile.tagline = document.getElementById('profile-tagline-input').value.trim();
+            saveJSON(STORAGE_KEYS.profile, userProfile);
+            renderProfileUI();
+            closeProfileModal();
+            showInlineToast('Profile saved');
+        }
+
+        /* =========================================================
+           TAB 4: JOURNAL ('How I Conquered Today')
+           ========================================================= */
+        function initJournalDate() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            document.getElementById('journal-date').value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        function selectJournalTag(tag) {
+            selectedJournalTag = tag;
+            document.querySelectorAll('.journal-tag-pill').forEach(pill => {
+                if (pill.dataset.tag === tag) {
+                    pill.className = 'journal-tag-pill px-3 py-1.5 rounded-full text-[11px] font-medium bg-sage-500 text-white shadow-sm transition-all';
+                } else {
+                    pill.className = 'journal-tag-pill px-3 py-1.5 rounded-full text-[11px] font-medium bg-cream-100 text-ink-700 hover:bg-sage-50 transition-all';
+                }
+            });
+        }
+
+        function handleJournalPhotoSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            document.getElementById('journal-photo-status').textContent = 'Preparing photo...';
+            resizeImageFile(file, 720, 0.78, (dataUrl) => {
+                pendingJournalPhoto = dataUrl;
+                document.getElementById('journal-photo-preview').src = dataUrl;
+                document.getElementById('journal-photo-preview-wrap').classList.remove('hidden');
+                document.getElementById('journal-photo-status').textContent = 'Photo attached';
+            });
+            event.target.value = '';
+        }
+
+        function clearJournalPhotoPreview() {
+            pendingJournalPhoto = null;
+            document.getElementById('journal-photo-preview').src = '';
+            document.getElementById('journal-photo-preview-wrap').classList.add('hidden');
+            document.getElementById('journal-photo-status').textContent = 'Optional snapshot';
+        }
+
+        function saveJournalEntry() {
+            const date = document.getElementById('journal-date').value || new Date().toISOString().slice(0, 10);
+            const title = document.getElementById('journal-title').value.trim();
+            const note = document.getElementById('journal-note').value.trim();
+
+            if (!title && !note && !pendingJournalPhoto) {
+                showInlineToast('Add a quick note, title, or photo first');
+                return;
+            }
+
+            const entry = {
+                id: 'win_' + Date.now(),
+                date,
+                tag: selectedJournalTag,
+                title,
+                note,
+                photo: pendingJournalPhoto,
+                createdAt: Date.now()
+            };
+
+            journalEntries.unshift(entry);
+            try {
+                localStorage.setItem(STORAGE_KEYS.journal, JSON.stringify(journalEntries));
+            } catch (e) {
+                journalEntries.shift();
+                showInlineToast('Storage full — try removing an older photo');
+                return;
+            }
+
+            // Reset composer
+            document.getElementById('journal-title').value = '';
+            document.getElementById('journal-note').value = '';
+            clearJournalPhotoPreview();
+            initJournalDate();
+            renderJournalEntries();
+            showInlineToast('Your parenting win is saved!');
+        }
+
+        function formatFriendlyDate(dateStr) {
+            if (!dateStr) return '';
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dt = new Date(y, m - 1, d);
+            return dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderJournalEntries() {
+            const list = document.getElementById('journal-entries-list');
+            const count = document.getElementById('journal-count');
+            count.textContent = journalEntries.length;
+
+            if (journalEntries.length === 0) {
+                list.innerHTML = `
+                    <div class="bg-cream-100/70 border border-dashed border-cream-200 rounded-3xl p-6 text-center">
+                        <p class="text-xs text-ink-700/70 leading-relaxed">No wins recorded yet. Even getting through the day counts—write your first note above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sorted = [...journalEntries].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+
+            list.innerHTML = sorted.map(entry => `
+                <article class="bg-white rounded-3xl p-4 shadow-card border border-cream-200/80 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-sage-100 text-sage-700">${escapeHTML(entry.tag || 'Win')}</span>
+                            <span class="text-[11px] font-medium text-ink-700/60">${formatFriendlyDate(entry.date)}</span>
+                        </div>
+                        <button onclick="openDeleteModal('${entry.id}')" class="p-1.5 rounded-xl text-ink-700/45 hover:text-terracotta-500 hover:bg-terracotta-50 transition-colors" title="Delete entry" aria-label="Delete entry">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    ${entry.title ? `<h4 class="font-serif text-base font-medium text-ink-900 leading-snug">${escapeHTML(entry.title)}</h4>` : ''}
+                    ${entry.note ? `<p class="text-sm text-ink-700 leading-relaxed whitespace-pre-line">${escapeHTML(entry.note)}</p>` : ''}
+                    ${entry.photo ? `
+                        <button type="button" onclick="openLightbox('${entry.id}')" class="block w-full rounded-2xl overflow-hidden border border-cream-200 hover:opacity-95 transition-opacity">
+                            <img src="${entry.photo}" alt="Parenting win photo" class="w-full h-44 object-cover" />
+                        </button>
+                    ` : ''}
+                </article>
+            `).join('');
+        }
+
+        function openLightbox(entryId) {
+            const entry = journalEntries.find(e => e.id === entryId);
+            if (!entry || !entry.photo) return;
+            document.getElementById('lightbox-img').src = entry.photo;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        function openDeleteModal(entryId) {
+            pendingDeleteId = entryId;
+            document.getElementById('delete-modal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            pendingDeleteId = null;
+            document.getElementById('delete-modal').classList.add('hidden');
+        }
+
+        function confirmDeleteJournalEntry() {
+            if (!pendingDeleteId) return;
+            journalEntries = journalEntries.filter(e => e.id !== pendingDeleteId);
+            saveJSON(STORAGE_KEYS.journal, journalEntries);
+            closeDeleteModal();
+            renderJournalEntries();
+            showInlineToast('Entry removed');
+        }
+
+        /* =========================================================
+           TAB 1: GUIDED BREATHING
+           ========================================================= */
+        const BREATH_MODES = {
+            quick: {
+                instruction: 'Inhale gently for 4s, hold 4s, exhale 4s.',
+                phases: [
+                    { label: 'Inhale...', seconds: 4, outerScale: 'scale-100', innerScale: 'scale-110', color: 'bg-sage-400/35' },
+                    { label: 'Hold...', seconds: 4, outerScale: 'scale-100', innerScale: 'scale-110', color: 'bg-lavender-400/30' },
+                    { label: 'Exhale...', seconds: 4, outerScale: 'scale-75', innerScale: 'scale-90', color: 'bg-sage-200/50' }
+                ]
+            },
+            deep: {
+                instruction: 'Inhale for 4s, hold deeply for 7s, exhale slowly for 8s.',
+                phases: [
+                    { label: 'Inhale...', seconds: 4, outerScale: 'scale-100', innerScale: 'scale-110', color: 'bg-sage-400/35' },
+                    { label: 'Hold...', seconds: 7, outerScale: 'scale-100', innerScale: 'scale-110', color: 'bg-lavender-400/30' },
+                    { label: 'Exhale...', seconds: 8, outerScale: 'scale-75', innerScale: 'scale-90', color: 'bg-sage-200/50' }
+                ]
+            }
+        };
+
+        function setBreathingMode(mode) {
+            breathMode = mode;
+            const quickBtn = document.getElementById('mode-quick');
+            const deepBtn = document.getElementById('mode-deep');
+
+            if (mode === 'quick') {
+                quickBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-medium transition-all bg-white text-sage-700 shadow-sm';
+                deepBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-medium transition-all text-ink-700 hover:text-ink-900';
+            } else {
+                deepBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-medium transition-all bg-white text-sage-700 shadow-sm';
+                quickBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-medium transition-all text-ink-700 hover:text-ink-900';
+            }
+
+            document.getElementById('breath-instruction').textContent = BREATH_MODES[mode].instruction;
+
+            if (breathRunning) {
+                stopBreathing();
+                startBreathing();
+            }
+        }
+
+        function toggleBreathing() {
+            if (breathRunning) stopBreathing();
+            else startBreathing();
+        }
+
+        function startBreathing() {
+            breathRunning = true;
+            breathPhaseIdx = 0;
+            updateBreathUI(true);
+            runBreathPhase();
+
+            breathInterval = setInterval(() => {
+                breathSecondsLeft--;
+                if (breathSecondsLeft <= 0) {
+                    breathPhaseIdx = (breathPhaseIdx + 1) % BREATH_MODES[breathMode].phases.length;
+                    runBreathPhase();
+                } else {
+                    document.getElementById('breath-timer-text').textContent = breathSecondsLeft + 's';
+                }
+            }, 1000);
+        }
+
+        function runBreathPhase() {
+            const phase = BREATH_MODES[breathMode].phases[breathPhaseIdx];
+            breathSecondsLeft = phase.seconds;
+
+            document.getElementById('breath-phase-text').textContent = phase.label;
+            document.getElementById('breath-timer-text').textContent = breathSecondsLeft + 's';
+
+            const outer = document.getElementById('breath-circle-outer');
+            const inner = document.getElementById('breath-circle-inner');
+
+            outer.style.transitionDuration = phase.seconds + 's';
+            inner.style.transitionDuration = phase.seconds + 's';
+
+            outer.className = `absolute inset-0 rounded-full bg-sage-100/80 ${phase.outerScale}`;
+            inner.className = `relative w-32 h-32 rounded-full ${phase.color} border-2 border-sage-400/40 flex flex-col items-center justify-center ${phase.innerScale} shadow-inner`;
+        }
+
+        function stopBreathing() {
+            breathRunning = false;
+            clearInterval(breathInterval);
+            breathInterval = null;
+            updateBreathUI(false);
+
+            const outer = document.getElementById('breath-circle-outer');
+            const inner = document.getElementById('breath-circle-inner');
+            outer.style.transitionDuration = '0.8s';
+            inner.style.transitionDuration = '0.8s';
+            outer.className = 'absolute inset-0 rounded-full bg-sage-100/70 scale-75';
+            inner.className = 'relative w-32 h-32 rounded-full bg-sage-400/30 border-2 border-sage-400/40 flex flex-col items-center justify-center scale-90 shadow-inner';
+
+            document.getElementById('breath-phase-text').textContent = 'Ready';
+            document.getElementById('breath-timer-text').textContent = 'Tap Start';
+        }
+
+        function updateBreathUI(running) {
+            document.getElementById('breath-icon-play').classList.toggle('hidden', running);
+            document.getElementById('breath-icon-pause').classList.toggle('hidden', !running);
+            document.getElementById('breath-btn-label').textContent = running ? 'Pause' : 'Start Breathing';
+        }
+
+        /* =========================================================
+           TAB 1: QUOTES & FAVORITES
+           ========================================================= */
+        function renderFeaturedQuote() {
+            const q = QUOTES[currentQuoteIndex];
+            document.getElementById('featured-quote-text').textContent = `"${q.text}"`;
+            document.getElementById('featured-quote-author').textContent = `— ${q.author}`;
+
+            const isFav = favorites.includes(q.id);
+            const icon = document.getElementById('quote-fav-icon');
+            if (isFav) {
+                icon.setAttribute('fill', '#CC8B73');
+                icon.setAttribute('stroke', '#CC8B73');
+            } else {
+                icon.setAttribute('fill', 'none');
+                icon.setAttribute('stroke', 'currentColor');
+            }
+        }
+
+        function showNextQuote() {
+            currentQuoteIndex = (currentQuoteIndex + 1) % QUOTES.length;
+            renderFeaturedQuote();
+        }
+
+        function toggleFavoriteCurrentQuote() {
+            const id = QUOTES[currentQuoteIndex].id;
+            const idx = favorites.indexOf(id);
+            if (idx === -1) {
+                favorites.unshift(id);
+                showInlineToast('Saved to your favorites');
+            } else {
+                favorites.splice(idx, 1);
+                showInlineToast('Removed from favorites');
+            }
+            saveJSON(STORAGE_KEYS.favorites, favorites);
+            renderFeaturedQuote();
+            renderFavorites();
+        }
+
+        function removeFavorite(id) {
+            favorites = favorites.filter(f => f !== id);
+            saveJSON(STORAGE_KEYS.favorites, favorites);
+            renderFeaturedQuote();
+            renderFavorites();
+            showInlineToast('Removed from favorites');
+        }
+
+        function copyCurrentQuote() {
+            const q = QUOTES[currentQuoteIndex];
+            copyToClipboard(`"${q.text}" — ${q.author}`);
+        }
+
+        function renderFavorites() {
+            const list = document.getElementById('favorites-list');
+            const count = document.getElementById('favorites-count');
+            count.textContent = favorites.length;
+
+            if (favorites.length === 0) {
+                list.innerHTML = `
+                    <div class="bg-cream-100/70 border border-dashed border-cream-200 rounded-3xl p-6 text-center">
+                        <p class="text-xs text-ink-700/70">No saved quotes yet. Tap the heart on any quote in the Calm tab to keep it close.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = favorites.map(id => {
+                const q = QUOTES.find(item => item.id === id);
+                if (!q) return '';
+                return `
+                    <div class="bg-white rounded-2xl p-4 shadow-card border border-cream-200/80 flex items-start justify-between gap-3">
+                        <div>
+                            <p class="font-serif text-sm text-ink-900 leading-relaxed">"${q.text}"</p>
+                            <p class="text-[11px] font-medium text-lavender-500 mt-1.5">— ${q.author}</p>
+                        </div>
+                        <button onclick="removeFavorite('${q.id}')" class="p-1.5 text-terracotta-400 hover:bg-terracotta-50 rounded-xl transition-colors shrink-0" title="Remove favorite">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================
+           TAB 2: PARENT JOKES
+           ========================================================= */
+        function filterJokes(age) {
+            currentJokeFilter = age;
+            document.querySelectorAll('.joke-filter-pill').forEach(pill => {
+                if (pill.dataset.age === age) {
+                    pill.className = 'joke-filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-terracotta-400 text-white shadow-sm transition-all';
+                } else {
+                    pill.className = 'joke-filter-pill shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-white text-ink-700 border border-cream-200 hover:border-terracotta-200 transition-all';
+                }
+            });
+            renderJokes();
+        }
+
+        function renderJokes(highlightId = null) {
+            const container = document.getElementById('jokes-container');
+            const filtered = currentJokeFilter === 'All'
+                ? JOKES
+                : JOKES.filter(j => j.age === currentJokeFilter);
+
+            container.innerHTML = filtered.map(j => {
+                const isRevealed = revealedJokes.has(j.id);
+                const isHighlighted = highlightId === j.id;
+                const badgeColors = {
+                    'Toddlers': 'bg-sage-100 text-sage-700',
+                    'Little Kids': 'bg-lavender-100 text-lavender-500',
+                    'Tweens': 'bg-terracotta-100 text-terracotta-500',
+                    'Teens': 'bg-cream-200 text-ink-800'
+                };
+                return `
+                    <article id="joke-card-${j.id}" class="bg-white rounded-3xl p-5 shadow-card border ${isHighlighted ? 'border-terracotta-400 ring-2 ring-terracotta-100' : 'border-cream-200/80'} transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${badgeColors[j.age] || 'bg-cream-100 text-ink-700'}">
+                                ${j.age}
+                            </span>
+                            <button onclick="copyJoke('${j.id}')" class="text-[11px] font-medium text-ink-700/70 hover:text-ink-900 bg-cream-50 hover:bg-cream-100 px-2.5 py-1 rounded-lg transition-colors">
+                                Copy
+                            </button>
+                        </div>
+                        <p class="text-sm font-medium text-ink-900 leading-relaxed mb-4">
+                            ${j.setup}
+                        </p>
+                        ${isRevealed
+                            ? `<div class="bg-terracotta-50 border border-terracotta-100 rounded-2xl p-3.5 text-sm text-ink-800 leading-relaxed animate-pop">
+                                ${j.punchline}
+                               </div>`
+                            : `<button onclick="revealJoke('${j.id}')" class="w-full py-2.5 rounded-2xl bg-cream-100 hover:bg-terracotta-50 text-ink-800 hover:text-terracotta-500 text-xs font-medium border border-cream-200/80 transition-colors">
+                                Reveal Punchline
+                               </button>`
+                        }
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function revealJoke(id) {
+            revealedJokes.add(id);
+            renderJokes();
+        }
+
+        function copyJoke(id) {
+            const j = JOKES.find(item => item.id === id);
+            if (!j) return;
+            copyToClipboard(`${j.setup}\n${j.punchline}`);
+        }
+
+        function highlightRandomJoke() {
+            const pool = currentJokeFilter === 'All'
+                ? JOKES
+                : JOKES.filter(j => j.age === currentJokeFilter);
+            const random = pool[Math.floor(Math.random() * pool.length)];
+            revealedJokes.add(random.id);
+            renderJokes(random.id);
+            const el = document.getElementById('joke-card-' + random.id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        /* =========================================================
+           TAB 3: EASY WORD SCRAMBLE GAME
+           ========================================================= */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initScrambleWord() {
+            const target = SCRAMBLE_WORDS[scrambleIndex];
+            scrambleSolved = false;
+            selectedLetters = [];
+
+            let chars = target.word.split('').map((char, idx) => ({
+                char,
+                id: `${scrambleIndex}-${idx}`,
+                used: false
+            }));
+
+            // Ensure shuffled order differs from original when possible
+            let shuffled = shuffleArray(chars);
+            if (target.word.length > 2 && shuffled.map(c => c.char).join('') === target.word) {
+                shuffled.push(shuffled.shift());
+            }
+            scrambleLetters = shuffled;
+
+            document.getElementById('scramble-hint-box').classList.add('hidden');
+            document.getElementById('scramble-success').classList.add('hidden');
+            document.getElementById('scramble-typing-input').value = '';
+            document.getElementById('scramble-typing-input').disabled = false;
+            document.getElementById('scramble-next-btn').textContent = 'Skip / Next';
+
+            renderScrambleBoard();
+        }
+
+        function renderScrambleBoard() {
+            const target = SCRAMBLE_WORDS[scrambleIndex];
+            const answerEl = document.getElementById('scramble-answer-slots');
+            const bankEl = document.getElementById('scramble-letter-bank');
+
+            // Render answer slots
+            let answerHTML = '';
+            for (let i = 0; i < target.word.length; i++) {
+                const item = selectedLetters[i];
+                if (item) {
+                    answerHTML += `
+                        <button onclick="removeAnswerLetter(${i})" class="w-11 h-11 rounded-2xl bg-sage-500 text-white font-serif text-lg font-semibold shadow-sm hover:bg-sage-600 active:scale-95 transition-all">
+                            ${item.char}
+                        </button>
+                    `;
+                } else {
+                    answerHTML += `
+                        <div class="w-11 h-11 rounded-2xl bg-cream-100 border-2 border-dashed border-cream-200 flex items-center justify-center text-transparent">
+                            _
+                        </div>
+                    `;
+                }
+            }
+            answerEl.innerHTML = answerHTML;
+
+            // Render bank tiles
+            bankEl.innerHTML = scrambleLetters.map(item => `
+                <button onclick="pickScrambleLetter('${item.id}')" ${item.used || scrambleSolved ? 'disabled' : ''}
+                    class="w-11 h-11 rounded-2xl font-serif text-lg font-semibold transition-all
+                    ${item.used
+                        ? 'bg-cream-100/60 text-cream-200 border border-cream-200/50 cursor-default scale-90'
+                        : 'bg-cream-50 text-ink-900 border border-cream-200 shadow-sm hover:border-sage-400 hover:bg-sage-50 active:scale-95'}">
+                    ${item.char}
+                </button>
+            `).join('');
+        }
+
+        function pickScrambleLetter(id) {
+            if (scrambleSolved) return;
+            const item = scrambleLetters.find(l => l.id === id);
+            if (!item || item.used) return;
+            item.used = true;
+            selectedLetters.push({ char: item.char, id: item.id });
+            renderScrambleBoard();
+            checkScrambleAnswer();
+        }
+
+        function removeAnswerLetter(index) {
+            if (scrambleSolved) return;
+            const removed = selectedLetters.splice(index, 1)[0];
+            const bankItem = scrambleLetters.find(l => l.id === removed.id);
+            if (bankItem) bankItem.used = false;
+            document.getElementById('scramble-typing-input').value = selectedLetters.map(l => l.char).join('');
+            renderScrambleBoard();
+        }
+
+        function handleTypingGuess(value) {
+            if (scrambleSolved) return;
+            const target = SCRAMBLE_WORDS[scrambleIndex].word;
+            const clean = value.toUpperCase().replace(/[^A-Z]/g, '');
+
+            // Reset board selections and match typed characters to available tiles
+            scrambleLetters.forEach(l => l.used = false);
+            selectedLetters = [];
+
+            for (const ch of clean) {
+                const avail = scrambleLetters.find(l => l.char === ch && !l.used);
+                if (avail) {
+                    avail.used = true;
+                    selectedLetters.push({ char: avail.char, id: avail.id });
+                }
+            }
+            renderScrambleBoard();
+
+            if (clean === target) {
+                handleScrambleSolved();
+            }
+        }
+
+        function checkScrambleAnswer() {
+            const target = SCRAMBLE_WORDS[scrambleIndex].word;
+            const guess = selectedLetters.map(l => l.char).join('');
+            if (guess === target) {
+                handleScrambleSolved();
+            }
+        }
+
+        function handleScrambleSolved() {
+            scrambleSolved = true;
+            solvedCount++;
+            localStorage.setItem(STORAGE_KEYS.solvedCount, solvedCount);
+            document.getElementById('scramble-score').textContent = solvedCount;
+            document.getElementById('scramble-success').classList.remove('hidden');
+            document.getElementById('scramble-typing-input').disabled = true;
+            document.getElementById('scramble-next-btn').textContent = 'Next Word →';
+            renderScrambleBoard();
+        }
+
+        function showScrambleHint() {
+            const target = SCRAMBLE_WORDS[scrambleIndex];
+            document.getElementById('scramble-hint-text').textContent = `${target.hint} (Starts with "${target.word[0]}")`;
+            document.getElementById('scramble-hint-box').classList.remove('hidden');
+        }
+
+        function shuffleCurrentScramble() {
+            if (scrambleSolved) return;
+            scrambleLetters = shuffleArray(scrambleLetters);
+            renderScrambleBoard();
+        }
+
+        function nextScrambleWord() {
+            scrambleIndex = (scrambleIndex + 1) % SCRAMBLE_WORDS.length;
+            initScrambleWord();
+        }
+
+        /* =========================================================
+           TAB 4: DAILY POP-UP SETTINGS & PREVIEW
+           ========================================================= */
+        function loadNotificationSettings() {
+            const enabled = loadJSON(STORAGE_KEYS.notifEnabled, true);
+            const time = localStorage.getItem(STORAGE_KEYS.notifTime) || '09:00';
+
+            document.getElementById('daily-notif-toggle').checked = enabled;
+            document.getElementById('daily-notif-time').value = time;
+            updateHeaderNotifBadge(enabled);
+        }
+
+        function saveNotificationSettings() {
+            const enabled = document.getElementById('daily-notif-toggle').checked;
+            const time = document.getElementById('daily-notif-time').value || '09:00';
+            saveJSON(STORAGE_KEYS.notifEnabled, enabled);
+            localStorage.setItem(STORAGE_KEYS.notifTime, time);
+            updateHeaderNotifBadge(enabled);
+            showInlineToast(enabled ? `Daily quote set for ${time}` : 'Daily quote paused');
+        }
+
+        function updateHeaderNotifBadge(enabled) {
+            document.getElementById('header-notif-status').textContent = enabled ? 'Daily On' : 'Paused';
+        }
+
+        function previewPhonePopup() {
+            const randomQ = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+            document.getElementById('push-banner-text').textContent = `"${randomQ.text}"`;
+
+            const banner = document.getElementById('phone-push-banner');
+            banner.classList.add('show');
+
+            if (pushBannerTimer) clearTimeout(pushBannerTimer);
+            pushBannerTimer = setTimeout(() => {
+                hidePushBanner();
+            }, 5200);
+        }
+
+        function hidePushBanner() {
+            document.getElementById('phone-push-banner').classList.remove('show');
+        }
+
+        /* =========================================================
+           UTILITIES: Clipboard & Inline Toast
+           ========================================================= */
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showInlineToast('Copied to clipboard');
+            } catch (e) {
+                showInlineToast('Could not copy');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        let toastTimer = null;
+        function showInlineToast(message) {
+            const toast = document.getElementById('inline-toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2200);
+        }
+
+        /* =========================================================
+           PWA SUPPORT: Dynamic Manifest, Service Worker, Install Prompt
+           ========================================================= */
+        const PWA_ICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='120' fill='%23FCFBF7'/%3E%3Ccircle cx='256' cy='256' r='192' fill='%23E2EBE2'/%3E%3Cpath d='M256 104c24 72 80 128 152 152-72 24-128 80-152 152-24-72-80-128-152-152 72-24 128-80 152-152z' fill='%236D8E70'/%3E%3Cpath d='M256 168c14 42 46 74 88 88-42 14-74 46-88 88-14-42-46-74-88-88 42-14 74-46 88-88z' fill='%23ECE7F4'/%3E%3Ccircle cx='256' cy='256' r='32' fill='%238D77B0'/%3E%3C/svg%3E";
+
+        const PWA_MANIFEST_OBJECT = {
+            name: 'Breathe & Bloom',
+            short_name: 'Breathe',
+            description: 'A calming space for parents with guided breathing, encouragement, jokes, cozy word puzzles, and a parenting wins journal.',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#FCFBF7',
+            theme_color: '#6D8E70',
+            orientation: 'portrait',
+            icons: [
+                { src: PWA_ICON_SVG, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                { src: PWA_ICON_SVG, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+            ]
+        };
+
+        const PWA_MANIFEST_STRING = JSON.stringify(PWA_MANIFEST_OBJECT, null, 2);
+
+        const PWA_SW_CODE = `// Breathe & Bloom - Lightweight Offline Service Worker
+const CACHE_NAME = 'breathe-and-bloom-v1';
+const ASSETS_TO_CACHE = ['./', './index.html', './manifest.json'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      return cached || fetch(event.request).then((response) => {
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        return response;
+      }).catch(() => cached);
+    })
+  );
+});`;
+
+        let deferredInstallPrompt = null;
+
+        function initPWA() {
+            // 1. Inject dynamic Web App Manifest via Blob URL
+            try {
+                const manifestBlob = new Blob([PWA_MANIFEST_STRING], { type: 'application/json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = manifestUrl;
+                document.head.appendChild(link);
+            } catch (err) {
+                // Gracefully skip if blocked by sandbox
+            }
+
+            // 2. Populate copyable hosting helper blocks
+            const manifestEl = document.getElementById('pwa-manifest-code');
+            const swEl = document.getElementById('pwa-sw-code');
+            if (manifestEl) manifestEl.textContent = PWA_MANIFEST_STRING;
+            if (swEl) swEl.textContent = PWA_SW_CODE;
+
+            // 3. Register lightweight Service Worker safely via Blob URL
+            if ('serviceWorker' in navigator) {
+                try {
+                    const swBlob = new Blob([PWA_SW_CODE], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {
+                        // Expected in restricted preview iframes or non-HTTPS local file opens
+                    });
+                } catch (err) {
+                    // Graceful fallback without console noise
+                }
+            }
+
+            // 4. Listen for native install prompt
+            window.addEventListener('beforeinstallprompt', (event) => {
+                event.preventDefault();
+                deferredInstallPrompt = event;
+                const statusEl = document.getElementById('pwa-status-text');
+                if (statusEl) statusEl.textContent = 'Ready to install on this device';
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                const label = document.getElementById('pwa-install-btn-label');
+                const badge = document.getElementById('pwa-ready-badge');
+                if (label) label.textContent = 'Installed!';
+                if (badge) badge.textContent = 'Installed';
+                showInlineToast('Breathe & Bloom installed!');
+            });
+
+            // 5. Offline / Online detection indicator
+            updateOnlineStatus();
+            window.addEventListener('online', updateOnlineStatus);
+            window.addEventListener('offline', updateOnlineStatus);
+        }
+
+        function triggerPWAInstall() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showInlineToast('Adding Breathe & Bloom to Home Screen...');
+                    }
+                    deferredInstallPrompt = null;
+                });
+            } else {
+                showInlineToast('Use your browser menu → Add to Home Screen');
+                const drawer = document.getElementById('hosting-drawer');
+                if (drawer && drawer.classList.contains('hidden')) {
+                    toggleHostingDrawer();
+                }
+            }
+        }
+
+        function toggleHostingDrawer() {
+            const drawer = document.getElementById('hosting-drawer');
+            const chevron = document.getElementById('hosting-drawer-chevron');
+            if (!drawer) return;
+            const isHidden = drawer.classList.toggle('hidden');
+            if (chevron) {
+                chevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+            }
+        }
+
+        function copyHostingFile(type) {
+            if (type === 'manifest') {
+                copyToClipboard(PWA_MANIFEST_STRING);
+            } else if (type === 'sw') {
+                copyToClipboard(PWA_SW_CODE);
+            }
+        }
+
+        function updateOnlineStatus() {
+            const pill = document.getElementById('offline-status-pill');
+            if (!pill) return;
+            if (navigator.onLine === false) {
+                pill.classList.remove('hidden');
+            } else {
+                pill.classList.add('hidden');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initPWA();
+        });
+    </script>
+</body>
+</html>
